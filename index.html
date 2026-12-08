@@ -638,15 +638,6 @@ html:not(.js) .carousel-nav{display:none}
         <div class="faq-a"><p>Tienes 7 días de garantía incondicional. Si no quedas satisfecha, solo escríbenos y te devolvemos el 100% de tu inversión, sin preguntas.</p></div>
       </div>
     </div>
-
-    <!-- Contacto -->
-    <div class="contato reveal">
-      <p><strong>¿Tienes dudas antes de comprar?</strong> Habla con nuestro equipo y te respondemos en menos de 24 horas:</p>
-      <div class="canais">
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="375f585b5677425956444745581954585a">[email&#160;protected]</a></span>
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="var(--rosa)"/></svg> @unaspro.oficial</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -670,7 +661,7 @@ html:not(.js) .carousel-nav{display:none}
   <a class="btn" href="#checkout">Quiero acceso</a>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // Reveal on scroll (com fallback p/ hospedagens sem IntersectionObserver)
 (function(){
   var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -721,22 +712,35 @@ window.addEventListener('scroll',()=>{
   sticky.classList.toggle('show', window.scrollY > heroH * .7);
 },{passive:true});
 
-// ===== CARROSSEL (desliza da direita para a esquerda) =====
+// ===== CARROSSEL INFINITO (desliza da direita para a esquerda, sem fim) =====
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-carousel]').forEach(function(car){
     var track = car.querySelector('.carousel-track');
+    var originals = Array.prototype.slice.call(track.children);
+    var orig = originals.length;
+    if (orig < 2) return;
+
+    // clones dos cards -> loop contínuo sem salto visível
+    originals.forEach(function(el){
+      var c = el.cloneNode(true);
+      c.classList.remove('reveal');
+      c.setAttribute('aria-hidden','true');
+      track.appendChild(c);
+    });
     var items = Array.prototype.slice.call(track.children);
-    if (items.length < 2) return;
     var prev = car.querySelector('.carousel-prev');
     var next = car.querySelector('.carousel-next');
     var dotsBox = car.querySelector('.carousel-dots');
-    var gap = 16, index = 0, timer = null;
+    var gap = 16, pos = 0, timer = null, teleport = null;
 
     function itemStep(){ return items[0].getBoundingClientRect().width + gap; }
     function perView(){ return Math.max(1, Math.round(track.clientWidth / itemStep())); }
-    function pages(){ return Math.max(1, items.length - perView() + 1); }
-
+    function pages(){ return Math.max(1, orig - perView() + 1); }
+    function scrollToItem(i, smooth){
+      var x = items[i] ? items[i].offsetLeft : 0;
+      track.scrollTo({left: x, behavior: (smooth && !reduce) ? 'smooth' : 'auto'});
+    }
     function buildDots(){
       if(!dotsBox) return;
       dotsBox.innerHTML = '';
@@ -750,34 +754,49 @@ window.addEventListener('scroll',()=>{
         })(i);
       }
     }
-    function goTo(i){
-      index = Math.max(0, Math.min(i, pages()-1));
-      var x = items[index] ? items[index].offsetLeft : 0;
-      track.scrollTo({left: x, behavior: reduce ? 'auto' : 'smooth'});
-      update();
-    }
     function update(){
-      var p = pages();
-      index = Math.max(0, Math.min(index, p-1));
+      var p = Math.min(pos, pages()-1);
       if(dotsBox){
         Array.prototype.forEach.call(dotsBox.children, function(d,i){
-          d.classList.toggle('active', i===index);
+          d.classList.toggle('active', i===p);
         });
       }
-      var max = track.scrollWidth - track.clientWidth - 2;
-      if(prev) prev.disabled = track.scrollLeft <= 2;
-      if(next) next.disabled = track.scrollLeft >= max;
+    }
+    function goTo(i){
+      if(teleport){ clearTimeout(teleport); teleport = null; }
+      pos = Math.max(0, Math.min(i, orig-1));
+      scrollToItem(pos, true);
+      update();
     }
     function step(dir){
-      var p = pages(), i = index + dir;
-      if(i < 0) i = p - 1;
-      if(i > p - 1) i = 0;
-      goTo(i);
+      if(orig <= perView()) return;
+      if(teleport){ clearTimeout(teleport); teleport = null; }
+      if(dir > 0){
+        var nextPos = pos + 1;
+        if(nextPos >= orig){
+          // avança até o clone do 1º card e teleporta de forma invisível para o original
+          scrollToItem(nextPos, true);
+          teleport = setTimeout(function(){
+            scrollToItem(0, false);
+            pos = 0; update();
+            teleport = null;
+          }, reduce ? 60 : 620);
+          pos = 0;
+        } else {
+          pos = nextPos;
+          scrollToItem(pos, true);
+        }
+      } else {
+        pos = pos - 1;
+        if(pos < 0) pos = orig - 1;
+        scrollToItem(pos, true);
+      }
+      update();
     }
     function start(){
-      if(reduce || items.length <= perView()) return;
+      if(reduce || orig <= perView()) return;
       stop();
-      timer = setInterval(function(){ step(1); }, 3500);
+      timer = setInterval(function(){ step(1); }, 3000);
     }
     function stop(){ if(timer){ clearInterval(timer); timer = null; } }
     function restart(){ stop(); start(); }
@@ -785,7 +804,9 @@ window.addEventListener('scroll',()=>{
     if(prev) prev.addEventListener('click', function(){ step(-1); restart(); });
     if(next) next.addEventListener('click', function(){ step(1); restart(); });
     track.addEventListener('scroll', function(){
-      index = Math.round(track.scrollLeft / itemStep());
+      if(teleport) return;
+      pos = Math.round(track.scrollLeft / itemStep());
+      if(pos >= orig) pos -= orig;
       update();
     }, {passive:true});
     track.addEventListener('pointerdown', stop);
@@ -798,5 +819,5 @@ window.addEventListener('scroll',()=>{
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66b2e51df1d4360',t:'MTc5NjcyNjczMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66b2e51df1d4360',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66b39ae6968c250',t:'MTc5NjcyNzE5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66b39ae6968c250',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
