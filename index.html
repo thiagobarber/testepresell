@@ -68,6 +68,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
+  -webkit-tap-highlight-color:transparent;
   font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
   color:var(--ink); background:var(--creme); line-height:1.6;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
@@ -325,34 +326,66 @@ footer small{color:#b3a3ac;font-size:.76rem;max-width:640px}
 .sticky-cta{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
   background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:10px;
   display:none;align-items:center;gap:12px;
   transform:translateY(110%);transition:transform .35s ease;
 }
 .sticky-cta.show{transform:none}
 .sticky-cta .info{flex:1;min-width:0}
-.sticky-cta .info strong{display:block;font-size:.95rem}
-.sticky-cta .info span{font-size:.76rem;color:var(--muted)}
-.sticky-cta .btn{padding:12px 22px;font-size:.92rem;animation:none;flex:none}
-@media(max-width:860px){.sticky-cta{display:flex}}
+.sticky-cta .info strong{display:block;font-size:.84rem;line-height:1.25}
+.sticky-cta .info span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-cta .btn{padding:11px 16px;font-size:.85rem;animation:none;flex:none}
+@media(max-width:860px){.sticky-cta{display:flex}body{padding-bottom:78px}}
 
 /* ============ RESPONSIVO ============ */
 @media(max-width:960px){
   .oferta-grid{grid-template-columns:repeat(2,1fr)}
   .depoimentos{grid-template-columns:repeat(2,1fr)}
-  .price-box{grid-template-columns:1fr;text-align:center}
+  .price-box{grid-template-columns:1fr;text-align:center;gap:26px}
   .value-line,.price-cond,.pay-chips,.price-note{justify-content:center}
   .price-info h3{margin-top:0}
 }
 @media(max-width:600px){
-  .oferta-grid{grid-template-columns:1fr}
-  .depoimentos{grid-template-columns:1fr}
-  .beneficios{grid-template-columns:1fr}
-  .hero-mockup{width:100%}
-  .btn{padding:17px 28px;font-size:1rem;width:100%;max-width:420px}
-  .price-side .btn{width:100%}
-  .garantia{flex-direction:column;text-align:center;justify-content:center}
+  section{padding:44px 0}
+  .container{width:90%}
+  .hero{padding-top:32px}
+  .hero h1{font-size:2rem;letter-spacing:-.5px;margin-top:16px}
+  .hero-sub{font-size:.98rem}
+  .hero-mockup{width:100%;margin-top:18px}
+  .hero-cta{margin-top:22px}
+  .hero-note{gap:6px 14px;font-size:.78rem}
+  .scroll-hint{margin-top:22px}
+  .oferta-grid{grid-template-columns:1fr;gap:14px}
+  .oferta-card{display:grid;grid-template-columns:104px 1fr;grid-template-areas:"thumb h3" "thumb p";gap:2px 14px;padding:14px;align-items:center}
+  .oferta-card .thumb{grid-area:thumb;width:104px;min-height:104px;padding:6px;border-radius:12px}
+  .oferta-card .thumb img{max-height:92px}
+  .oferta-card h3{grid-area:h3;font-size:.94rem}
+  .oferta-card p{grid-area:p;font-size:.8rem}
+  .oferta-card .tag{top:10px;left:10px;font-size:.6rem;padding:4px 8px}
+  .beneficios{grid-template-columns:1fr;gap:12px}
+  .beneficio{font-size:.9rem}
+  .price-box{margin-top:36px;padding:26px 18px;border-radius:20px}
+  .price-info h3{font-size:1.15rem}
+  .value-now{font-size:3rem}
+  .price-mockup{width:210px}
+  .price-side{align-items:stretch}
+  .price-side .btn{width:100%;max-width:none}
+  .depoimentos{grid-template-columns:1fr;gap:14px}
+  .depo{padding:18px}
+  .faq-q{font-size:.94rem;padding:16px 18px}
+  .faq-a p{padding:0 18px 16px;font-size:.88rem}
+  .garantia{padding:20px;gap:16px;flex-direction:column;text-align:center;justify-content:center}
   .garantia p{margin-inline:auto}
+  .garantia .shield{width:60px;height:60px;border-radius:16px}
+  .btn{padding:16px 24px;font-size:.98rem;width:100%;max-width:420px}
+  .sticky-cta .btn{width:auto;max-width:none;padding:12px 18px;font-size:.88rem}
+  .topbar .container{height:58px}
+  .logo{font-size:1.02rem}
+  .logo .dot{width:26px;height:26px;font-size:.75rem}
+  .topbar .mini-cta{font-size:.74rem;padding:7px 13px}
+  .contato .canais{gap:14px;font-size:.85rem}
+  .footer-links{font-size:.78rem}
+  footer small{font-size:.7rem}
 }
 </style>
 <noscript><style>.faq-a{max-height:none!important}.faq-q .chev{display:none}</style></noscript>
@@ -575,7 +608,7 @@ footer small{color:#b3a3ac;font-size:.76rem;max-width:640px}
     <div class="contato reveal">
       <p><strong>¿Tienes dudas antes de comprar?</strong> Habla con nuestro equipo y te respondemos en menos de 24 horas:</p>
       <div class="canais">
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="177f787b7657627976646765783974787a">[email&#160;protected]</a></span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cda5a2a1ac8db8a3acbebdbfa2e3aea2a0">[email&#160;protected]</a></span>
         <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="var(--rosa)"/></svg> @unaspro.oficial</span>
       </div>
     </div>
@@ -597,7 +630,7 @@ footer small{color:#b3a3ac;font-size:.76rem;max-width:640px}
 
 <!-- CTA flotante (mobile) -->
 <div class="sticky-cta" id="stickyCta">
-  <div class="info"><strong>Manual Práctico de Uñas</strong><span>Un solo pago de 12 € · Acceso de por vida</span></div>
+  <div class="info"><strong>Manual Práctico de Uñas</strong><span>Un pago de 12 € · Acceso de por vida</span></div>
   <!-- SUBSTITUA href="#checkout" PELO LINK REAL DO CHECKOUT -->
   <a class="btn" href="#checkout">Quiero acceso</a>
 </div>
@@ -653,5 +686,5 @@ window.addEventListener('scroll',()=>{
   sticky.classList.toggle('show', window.scrollY > heroH * .7);
 },{passive:true});
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66adb405a390ffb',t:'MTc5NjcyMzMyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66adb405a390ffb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66b160f1a809295',t:'MTc5NjcyNTczNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66b160f1a809295',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
