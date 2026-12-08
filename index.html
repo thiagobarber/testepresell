@@ -73,7 +73,7 @@ body{
   color:var(--ink); background:var(--creme); line-height:1.6;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{text-decoration:none;color:inherit}
 .container{width:min(1120px,92%);margin-inline:auto}
 section{padding:clamp(56px,8vw,96px) 0}
@@ -151,7 +151,7 @@ html.js .reveal.visible{opacity:1;transform:none}
   position:relative;white-space:nowrap;
 }
 .hero-mockup{
-  width:min(680px,94%);margin:26px auto 6px;
+  width:min(680px,94%);height:auto;margin:26px auto 6px;
   animation:floaty 6s ease-in-out infinite;
   filter:drop-shadow(0 34px 44px rgba(201,47,99,.22));
 }
@@ -361,14 +361,15 @@ footer small{color:#b3a3ac;font-size:.76rem;max-width:640px}
   .oferta-card .thumb img{max-height:92px}
   .oferta-card h3{grid-area:h3;font-size:.94rem}
   .oferta-card p{grid-area:p;font-size:.8rem}
-  .oferta-card .tag{top:10px;left:10px;font-size:.6rem;padding:4px 8px}
+  .oferta-card .tag{top:10px;left:10px;font-size:.66rem;padding:4px 9px;letter-spacing:.5px}
   .beneficios{grid-template-columns:1fr;gap:12px}
   .beneficio{font-size:.9rem}
   .price-box{margin-top:36px;padding:26px 18px;border-radius:20px}
   .price-info h3{font-size:1.15rem}
   .value-now{font-size:3rem}
   .price-mockup{width:210px}
-  .price-side{align-items:stretch}
+  .price-side{align-items:center}
+  .price-mockup{margin-inline:auto}
   .price-side .btn{width:100%;max-width:none}
   .depoimentos{grid-template-columns:1fr;gap:14px}
   .depo{padding:18px}
@@ -608,7 +609,7 @@ footer small{color:#b3a3ac;font-size:.76rem;max-width:640px}
     <div class="contato reveal">
       <p><strong>¿Tienes dudas antes de comprar?</strong> Habla con nuestro equipo y te respondemos en menos de 24 horas:</p>
       <div class="canais">
-        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cda5a2a1ac8db8a3acbebdbfa2e3aea2a0">[email&#160;protected]</a></span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="640c0b080524110a051714160b4a070b09">[email&#160;protected]</a></span>
         <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--rosa)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="var(--rosa)"/></svg> @unaspro.oficial</span>
       </div>
     </div>
@@ -686,5 +687,5 @@ window.addEventListener('scroll',()=>{
   sticky.classList.toggle('show', window.scrollY > heroH * .7);
 },{passive:true});
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66b160f1a809295',t:'MTc5NjcyNTczNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66b160f1a809295',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66b20fa6fb13597',t:'MTc5NjcyNjE4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66b20fa6fb13597',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
